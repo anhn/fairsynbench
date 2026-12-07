@@ -1,0 +1,31 @@
+# Full benchmark for a GPU workstation. Expect several hours to ~2 days.
+out_dir: results
+datasets: [trung_performance, trung_dropout, trung_oulad, law_school, adult, compas]
+# also available: student_por, student_mat, oulad (Le Quy versions), dropout (needs data/raw/dropout.csv)
+methods: [BOOTSTRAP, GAUSSIAN_COPULA, BAYES_NET, ARF, CTGAN, TVAE, COPULA_GAN, RTVAE, NFLOW,
+          TABDDPM, TABFAIRGAN, TABFAIRGAN_FAIR]
+# DECAF is slow (about 6 min per run at 2,000 rows and 20 epochs): run it with configs/decaf.yaml
+# add LLM_EXT, LLM_EXT_FAIR, LLM_EPIC to `methods` once .env holds ANTHROPIC_API_KEY
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+classifiers: [RF, LR, XGB]
+primary_classifier: RF
+use_sensitive_as_feature: true
+epochs: 300
+fair_epochs: 50
+fair_lambda: 0.5
+ddpm_iter: 5000
+max_train_rows: null      # same rows for every method; no per-library cap
+max_train_rows_by_dataset:  # same random subset for every method and seed
+  adult: 10000             # 48k rows would take 1-2 days; state the cap in the paper
+max_synth_rows: 5000      # same synthetic size for every method; keeps LLM cost down
+split_seed: 0
+min_group: 10
+min_class: 5
+bootstrap: 200
+llm_batch_rows: 20
+llm_seeds: [0, 1, 2, 3, 4]   # LLM methods only; use the full list if budget allows
+drop_columns:               # prior-term grades make the task trivial
+  trung_performance: [G1, G2]
+  student_por: [G1, G2]
+  student_mat: [G1, G2]
+llm_cache: results/llm_cache

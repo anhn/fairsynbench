@@ -1,0 +1,22 @@
+# Quick end-to-end check (CPU, minutes). Not for reporting.
+out_dir: results_smoke
+datasets: [trung_performance, law_school]
+# also available: student_por, student_mat, oulad (Le Quy versions), dropout (needs data/raw/dropout.csv)
+methods: [BOOTSTRAP, GAUSSIAN_COPULA, BAYES_NET, ARF, CTGAN, TVAE, COPULA_GAN, TABFAIRGAN, TABFAIRGAN_FAIR, DECAF, TABDDPM, NFLOW]
+seeds: [0, 1]
+classifiers: [RF, LR]
+primary_classifier: RF
+epochs: 20
+fair_epochs: 10
+fair_lambda: 0.5
+ddpm_iter: 200
+max_train_rows: 2000
+max_synth_rows: 2000
+split_seed: 0
+min_group: 10
+min_class: 5
+bootstrap: 50
+drop_columns:
+  trung_performance: [G1, G2]
+  student_por: [G1, G2]
+  student_mat: [G1, G2]

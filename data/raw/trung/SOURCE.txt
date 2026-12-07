@@ -1,0 +1,7 @@
+c3466d5
+Copied from https://github.com/trungdq25/FairEdu_Benchmark (data/), commit above, 2026-12-03.
+Processed derivatives of UCI Student Performance (Math+Portuguese merged), OULAD studentInfo and UCI Dropout (Realinho et al.).
+Target column "Probability" is a binary label, NOT a probability:
+  student_performance: 1 = high final grade (rule undocumented; G2 of positives >= 9)
+  student_oulad: 1 = Pass or Distinction (14,655 of 31,482)
+  student_dropout: 1 = Graduate; 0 = Dropout or Enrolled (2,209 positives)

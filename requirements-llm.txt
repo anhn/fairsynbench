@@ -1,0 +1,9 @@
+# Minimal environment for the LLM runs only (configs/llm_ablation.yaml).
+# No PyTorch, SDV or synthcity needed; works on any Windows/Linux/Mac CPU, Python 3.11-3.13.
+pandas
+numpy
+scipy
+scikit-learn
+pyyaml
+matplotlib
+anthropic

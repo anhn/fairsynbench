@@ -1,0 +1,21 @@
+# DECAF on its own: 5 seeds, 100 epochs, 5,000 training rows. Separate results folder
+# because the training rows differ from the main run; report it as a separate table.
+out_dir: results_decaf
+datasets: [trung_performance, trung_dropout, trung_oulad, law_school, adult, compas]
+# also available: student_por, student_mat, oulad (Le Quy versions), dropout (needs data/raw/dropout.csv)
+methods: [DECAF]
+seeds: [0, 1, 2, 3, 4]
+classifiers: [RF, LR, XGB]
+primary_classifier: RF
+use_sensitive_as_feature: true
+epochs: 100
+max_train_rows: 5000      # same 5,000-row subset for every seed; Adult included
+max_synth_rows: 5000
+split_seed: 0
+min_group: 10
+min_class: 5
+bootstrap: 200
+drop_columns:               # prior-term grades make the task trivial
+  trung_performance: [G1, G2]
+  student_por: [G1, G2]
+  student_mat: [G1, G2]

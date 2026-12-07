@@ -1,0 +1,13 @@
+# torch is installed separately (see README) to get the CUDA build
+synthcity==0.2.12
+opacus==1.4.1
+sdv==1.32.1
+scikit-learn==1.9.1
+xgboost==2.1.4
+pandas==2.3.3
+numpy==1.26.4
+scipy==1.17.1
+pyyaml
+matplotlib
+openai
+anthropic

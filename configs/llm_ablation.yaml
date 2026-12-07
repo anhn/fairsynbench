@@ -1,0 +1,25 @@
+# RQ4: what the LLM is told. Three prompt variants on Trung's datasets:
+#   LLM_NOSEM  label shown as "Probability", no label or column meanings (the original draft)
+#   LLM_EXT    label meaning + column meanings, random examples
+#   LLM_EXT_FAIR  as LLM_EXT + group proportions and a fairness instruction (the draft's fairness prompt)
+#   LLM_EPIC   label meaning + column meanings, examples balanced per group x label
+# Needs ANTHROPIC_API_KEY in .env. To repeat with fewer examples, copy this file,
+# set llm_k_examples (e.g. 5) and give it its own out_dir.
+out_dir: results_llm
+datasets: [trung_performance, trung_dropout, trung_oulad]
+methods: [LLM_NOSEM, LLM_EXT, LLM_EXT_FAIR, LLM_EPIC]
+seeds: [0, 1, 2, 3, 4]
+llm_seeds: [0, 1, 2, 3, 4]
+llm_k_examples: 20
+llm_batch_rows: 20
+llm_cache: results_llm/llm_cache
+classifiers: [RF]
+primary_classifier: RF
+max_train_rows: null
+max_synth_rows: 5000
+split_seed: 0
+min_group: 10
+min_class: 5
+bootstrap: 200
+drop_columns:
+  trung_performance: [G1, G2]

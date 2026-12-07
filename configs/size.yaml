@@ -1,0 +1,21 @@
+# RQ2: cohort size. Each generator is trained on nested random subsamples of the
+# training split (250 ... 4,000 students) and evaluated on the same test set.
+# Separate results folder; the report adds size tables and fig_size.png.
+out_dir: results_size
+datasets: [trung_oulad, trung_dropout, law_school]   # OULAD first: 20 groups, so groups can be lost
+train_sizes: [250, 500, 1000, 2000, 3500]
+methods: [BOOTSTRAP, GAUSSIAN_COPULA, BAYES_NET, ARF, CTGAN, TVAE, TABDDPM, TABFAIRGAN, TABFAIRGAN_FAIR]
+seeds: [0, 1, 2, 3, 4]
+classifiers: [RF]
+primary_classifier: RF
+use_sensitive_as_feature: true
+epochs: 300
+fair_epochs: 50
+fair_lambda: 0.5
+ddpm_iter: 5000
+max_train_rows: null
+max_synth_rows: 5000
+split_seed: 0
+min_group: 10
+min_class: 5
+bootstrap: 0

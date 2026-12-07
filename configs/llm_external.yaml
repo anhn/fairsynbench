@@ -1,0 +1,19 @@
+# RQ4 beyond Trung's data: the same four LLM prompt variants on COMPAS, then Law School.
+# Same settings as llm_ablation.yaml and the same results folder, so one report covers
+# all five datasets. Cost estimate: COMPAS about $4-6, Law School about $7-12.
+out_dir: results_llm
+datasets: [compas, law_school]
+methods: [LLM_NOSEM, LLM_EXT, LLM_EXT_FAIR, LLM_EPIC]
+seeds: [0, 1, 2, 3, 4]
+llm_seeds: [0, 1, 2, 3, 4]
+llm_k_examples: 20
+llm_batch_rows: 20
+llm_cache: results_llm/llm_cache
+classifiers: [RF]
+primary_classifier: RF
+max_train_rows: null
+max_synth_rows: 5000
+split_seed: 0
+min_group: 10
+min_class: 5
+bootstrap: 200
